@@ -1,0 +1,443 @@
+#step-5 {
+  height: auto;
+  min-height: 0;
+}
+
+#step-5.active {
+  height: 100vh;
+  min-height: 100vh;
+}
+
+.dashboard-carousel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+.carousel-track {
+  display: flex;
+  width: 500%;
+  height: 100%;
+  transition: transform 0.4s ease;
+}
+.slide {
+  width: 20%;
+  height: 100%;
+  padding: 70px 40px 40px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto; /* permitir scroll si el contenido no cabe */
+}
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(192,168,130,0.15);
+  border: 1px solid var(--color-copper);
+  color: var(--color-copper);
+  font-size: 28px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.carousel-arrow:hover {
+  background: rgba(192,168,130,0.3);
+}
+.arrow-left  { left: 16px; }
+.arrow-right { right: 16px; }
+.carousel-dots {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 100;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #555;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.dot.active {
+  background: var(--color-copper);
+  width: 24px;
+  border-radius: 4px;
+}
+.dashboard-controls {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  padding: 10px 70px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(37,37,37,0.95);
+  border-bottom: 1px solid var(--color-border);
+  z-index: 100;
+  gap: 16px;
+}
+
+.scenario-selector {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+.export-buttons {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+.scenario-btn {
+  padding: 6px 16px;
+  border-radius: 6px;
+  font-size: 12px;
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.scenario-btn.active {
+  background: var(--color-copper);
+  color: #1A1A1A;
+  border-color: var(--color-copper);
+  font-weight: 600;
+}
+
+.btn-excel {
+  background: #1A3A00 !important;
+  border: 1px solid #2D6A00 !important;
+  color: #8ADA5A !important;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn-sheets {
+  background: #1A2A1A !important;
+  border: 1px solid #2A4A2A !important;
+  color: #7ACC9A !important;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn-new {
+  background: #303030 !important;
+  border: 1px solid #3A3A3A !important;
+  color: #C0C0C0 !important;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn-excel .ico {
+  width: 18px;
+  height: 18px;
+  background: #1D6F42;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 800;
+  color: white;
+  flex-shrink: 0;
+}
+
+.btn-sheets .ico {
+  width: 18px;
+  height: 18px;
+  background: #0F9D58;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 800;
+  color: white;
+  flex-shrink: 0;
+}
+
+/* ── ESTILOS DE CONTENIDO DE SLIDES ── */
+.slide-header {
+  margin-bottom: 24px;
+  flex-shrink: 0;
+}
+.slide-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #F1F5F9;
+  letter-spacing: -0.3px;
+  margin-bottom: 4px;
+}
+.slide-sub {
+  font-size: 14px;
+  color: #707070;
+  margin: 0;
+}
+
+.kpi-grid-large {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+.kpi-card-large {
+  border-radius: 12px;
+  padding: 20px 18px;
+  border-top: 3px solid;
+  border-left: 1px solid rgba(255,255,255,0.06);
+  border-right: 1px solid rgba(255,255,255,0.06);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+.kpi-card-large::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+}
+.kpi-card-large:hover {
+  transform: translateY(-2px);
+}
+.kpi-icon  { font-size: 20px; opacity: 0.9; }
+.kpi-value {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+}
+.kpi-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: rgba(255,255,255,0.45);
+  font-weight: 500;
+}
+
+.risk-alert {
+  background: #2E1A1A;
+  border: 1px solid #6A2A2A;
+  border-left: 4px solid #F87171;
+  border-radius: 10px;
+  padding: 14px 18px;
+  color: #F87171;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.slide-indicators {
+  display: flex;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.indicator {
+  flex: 1;
+  background: #1E1E1E;
+  border: 1px solid #2E2E2E;
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.ind-val {
+  font-size: 16px;
+  font-weight: 600;
+  color: #E0E0E0;
+}
+.ind-lbl {
+  font-size: 11px;
+  color: #606060;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.donut-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  flex: 1;
+  min-height: 0;
+}
+.donut-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+.donut-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #B0B0B0;
+  text-align: center;
+  margin: 0;
+}
+.chart-wrapper-donut {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  background: transparent;
+}
+
+#slide-1 {
+  display: flex;
+  flex-direction: column;
+  padding: 65px 40px 40px;
+  gap: 16px;
+}
+#slide-1 .slide-header {
+  flex-shrink: 0;
+}
+
+/* ── NUEVOS ESTILOS (v2.6) ── */
+
+/* Subtítulo de slide */
+.slide-subtitle {
+  font-size: 12px;
+  color: #64748B;
+  letter-spacing: 0.3px;
+  margin-bottom: 20px;
+}
+
+/* Tarjetas de indicadores mejoradas */
+.indicator-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px;
+  padding: 14px 16px;
+  transition: background 0.2s;
+}
+.indicator-card:hover {
+  background: rgba(255,255,255,0.05);
+}
+.indicator-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: #F1F5F9;
+  margin-bottom: 4px;
+}
+.indicator-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #64748B;
+}
+
+/* Barra de controles más elegante */
+.dashboard-controls {
+  backdrop-filter: blur(10px);
+  background: rgba(26,26,30,0.9) !important;
+  border-bottom: 1px solid rgba(255,255,255,0.06) !important;
+}
+
+/* Escenario botones */
+.scenario-btn {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  transition: all 0.2s ease;
+}
+.scenario-btn:hover:not(.active) {
+  color: #C0A882;
+  border-color: rgba(192,168,130,0.4);
+}
+
+/* ── RESPONSIVE MOBILE ── */
+@media (max-width: 768px) {
+  .dashboard-controls {
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 16px;
+  }
+  .scenario-selector {
+    width: 100%;
+    justify-content: center;
+  }
+  .export-buttons {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .btn-excel,
+  .btn-sheets,
+  .btn-new {
+    font-size: 12px !important;
+    padding: 7px 12px !important;
+  }
+
+  .slide {
+    padding: 130px 16px 56px;
+  }
+
+  .kpi-grid-large {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .kpi-value { font-size: 24px; }
+  .kpi-card-large { padding: 18px 14px; }
+
+  .carousel-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+  }
+  .arrow-left  { left: 4px; }
+  .arrow-right { right: 4px; }
+
+  .slide-indicators {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .donut-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .kpi-grid-large { grid-template-columns: 1fr; }
+  .kpi-value { font-size: 20px; }
+  .slide-title { font-size: 18px; }
+  .slide { padding: 140px 12px 56px; }
+  .scenario-btn { padding: 5px 10px; font-size: 11px; }
+}

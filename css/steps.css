@@ -1,0 +1,160 @@
+/* Step Indicator */
+#step-indicator {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px 60px; /* padding-bottom: 60px — espacio para el ::after */
+  max-width: 600px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 10;
+}
+
+/* Pendiente */
+.step-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: #303030;
+  border: 2px solid #3A3A3A;
+  color: #5A5A5A;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+/* Label for Pendiente */
+.step-dot::after {
+  content: 'Paso ' attr(data-step);
+  position: absolute;
+  top: 42px;
+  font-size: 11px;
+  color: #B0B0B0;
+  white-space: nowrap;
+}
+
+/* Activo */
+.step-dot.active {
+  background-color: var(--color-copper);
+  border-color: var(--color-copper-light);
+  color: #252525;
+}
+.step-dot.active::after {
+  color: var(--color-copper);
+}
+
+/* Completado */
+.step-dot.completed {
+  background-color: #5A4A30;
+  border-color: var(--color-copper);
+  color: var(--color-copper);
+  font-size: 0; /* Hide number */
+}
+.step-dot.completed::before {
+  content: '✓';
+  font-size: 14px;
+}
+.step-dot.completed::after {
+  color: #C0A882;
+}
+
+/* Line Pendiente */
+.step-line {
+  flex: 1;
+  height: 1px;
+  background-color: var(--color-border);
+  margin: 0 10px;
+  transition: background-color 0.3s ease;
+}
+
+/* Line Completada */
+.step-line.completed {
+  background-color: var(--color-copper);
+}
+
+/* Main Layout for Steps */
+#app-main {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  margin-top: 0;
+  overflow: clip;              /* clip no corta el texto en el borde como hidden */
+  overflow-clip-margin: 0px;
+  min-height: 100vh;
+  height: auto;
+  padding-top: 0;
+}
+
+.step {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  min-height: auto;
+  overflow: visible;
+  padding: 0 20px 40px;
+  opacity: 0;
+  transform: translateX(50px);
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.step.active {
+  position: relative;
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.step.exiting {
+  transform: translateX(-50px);
+}
+
+.step.entering-back {
+  transform: translateX(-50px);
+}
+
+.step-content {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  padding-top: 4px;
+  box-shadow: none;
+  margin-bottom: 30px;
+}
+
+.step-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
+}
+
+/* Pulse animation — paso activo */
+@keyframes pulse-copper {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(192,168,130,0.4); }
+  50%       { box-shadow: 0 0 0 6px rgba(192,168,130,0); }
+}
+.step-dot.active {
+  animation: pulse-copper 2s ease-in-out infinite;
+}
+
+/* Paso 4: evitar que overflow:hidden del #app-main corte el contenido */
+#step-4 {
+  padding-top: 20px;
+  overflow: visible;
+}
+#step-4 .step-content {
+  overflow: visible;
+  padding-top: 4px;
+}
+#step-4 > .step-content > p:first-of-type {
+  margin-top: 0;
+}

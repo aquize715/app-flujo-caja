@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Pronóstico de Flujo de Caja</title>
+  <link rel="stylesheet" href="css/main.css?v=2.6">
+  <link rel="stylesheet" href="css/steps.css?v=2.6">
+  <link rel="stylesheet" href="css/dashboard.css?v=2.6">
+  <link rel="stylesheet" href="css/forms.css?v=2.6">
+</head>
+<body>
+  <!-- Hero -->
+  <section class="hero">
+    <h1 class="hero-title">Pronóstico de Flujo de Caja</h1>
+    <div class="title-ornament">— ◆ —</div>
+    <p class="hero-desc">
+      Herramienta de proyección financiera a corto y 
+      mediano plazo. Ingresa tus datos, elige un método 
+      de análisis y obtén visualizaciones claras de cómo 
+      se comportará tu liquidez en los próximos 
+      30 a 180 días.
+    </p>
+  </section>
+  <div class="copper-line"></div>
+
+  <!-- Indicador de progreso -->
+  <nav id="step-indicator">
+    <div class="step-dot active" data-step="1">1</div>
+    <div class="step-line"></div>
+    <div class="step-dot" data-step="2">2</div>
+    <div class="step-line"></div>
+    <div class="step-dot" data-step="3">3</div>
+    <div class="step-line"></div>
+    <div class="step-dot" data-step="4">4</div>
+    <div class="step-line"></div>
+    <div class="step-dot" data-step="5">5</div>
+  </nav>
+
+  <!-- Contenedor principal de pasos -->
+  <main id="app-main">
+    <section id="step-1" class="step active">
+      <div class="step-content">
+        <h2>Paso 1: Tipo de uso</h2>
+        <p>Seleccione para qué tipo de entidad está proyectando.</p>
+        
+        <div class="options-grid">
+          <div class="selection-card" data-value="domestico">
+            <div class="card-icon">🏠</div>
+            <h3>Doméstico</h3>
+            <p>Finanzas personales o del hogar</p>
+          </div>
+          <div class="selection-card" data-value="comercial">
+            <div class="card-icon">🏪</div>
+            <h3>Empresarial comercial</h3>
+            <p>Negocios de compra-venta de productos</p>
+          </div>
+          <div class="selection-card" data-value="industrial">
+            <div class="card-icon">🏭</div>
+            <h3>Empresarial industrial</h3>
+            <p>Empresas de producción o manufactura</p>
+          </div>
+          <div class="selection-card" data-value="servicios">
+            <div class="card-icon">💼</div>
+            <h3>Empresarial de servicios</h3>
+            <p>Empresas que ofrecen servicios</p>
+          </div>
+        </div>
+      </div>
+      <div class="step-actions" style="justify-content: flex-end;">
+        <button class="btn-primary" id="btn-next-1" disabled>Continuar</button>
+      </div>
+    </section>
+
+    <section id="step-2" class="step">
+      <div class="step-content">
+        <h2>Paso 2: Periodo de proyección</h2>
+        <p>Defina el horizonte temporal de su proyección.</p>
+        
+        <div class="options-grid">
+          <div class="selection-card" data-value="30">
+            <h3>30 días</h3>
+            <p>1 mes</p>
+          </div>
+          <div class="selection-card" data-value="60">
+            <h3>60 días</h3>
+            <p>2 meses</p>
+          </div>
+          <div class="selection-card" data-value="90">
+            <h3>90 días</h3>
+            <p>3 meses</p>
+          </div>
+          <div class="selection-card" data-value="120">
+            <h3>120 días</h3>
+            <p>4 meses</p>
+          </div>
+          <div class="selection-card" data-value="150">
+            <h3>150 días</h3>
+            <p>5 meses</p>
+          </div>
+          <div class="selection-card" data-value="180">
+            <h3>180 días</h3>
+            <p>6 meses</p>
+          </div>
+        </div>
+      </div>
+      <div class="step-actions">
+        <button class="btn-secondary" id="btn-back-2">Atrás</button>
+        <button class="btn-primary" id="btn-next-2" disabled>Continuar</button>
+      </div>
+    </section>
+
+    <section id="step-3" class="step">
+      <div class="step-content">
+        <h2>Paso 3: Método de proyección</h2>
+        <p>Elija cómo quiere generar su proyección.</p>
+        
+        <div class="options-grid methods-grid">
+          <div class="selection-card" data-value="manual">
+            <h3>Ingreso manual</h3>
+            <p>Tengo mis datos reales y los quiero ingresar directamente</p>
+            <p class="ideal-for"><em>Ideal para: Proyecciones exactas sin algoritmos</em></p>
+          </div>
+          <div class="selection-card" data-value="lineal">
+            <h3>Regresión lineal</h3>
+            <p>Quiero proyectar basándome en una tendencia histórica</p>
+            <p class="ideal-for"><em>Ideal para: Crecimiento o caída estable</em></p>
+          </div>
+          <div class="selection-card" data-value="exponencial">
+            <h3>Suavizado exponencial</h3>
+            <p>Quiero dar más peso a los datos más recientes</p>
+            <p class="ideal-for"><em>Ideal para: Tendencias recientes importantes</em></p>
+          </div>
+          <div class="selection-card" data-value="holtwinters">
+            <h3>Holt-Winters</h3>
+            <p>Mi negocio tiene estacionalidad (picos en ciertas épocas)</p>
+            <p class="ideal-for"><em>Ideal para: Negocios cíclicos o por temporadas</em></p>
+          </div>
+          <div class="selection-card" data-value="porcentaje">
+            <h3>Porcentaje fijo</h3>
+            <p>Quiero simular qué pasa si crezco o caigo un % determinado</p>
+            <p class="ideal-for"><em>Ideal para: Simulaciones rápidas</em></p>
+          </div>
+        </div>
+      </div>
+      <div class="step-actions">
+        <button class="btn-secondary" id="btn-back-3">Atrás</button>
+        <button class="btn-primary" id="btn-next-3" disabled>Continuar</button>
+      </div>
+    </section>
+
+    <section id="step-4" class="step">
+      <div class="step-content">
+        <h2 style="padding-top: 8px;">Paso 4: Ingreso de datos</h2>
+        <p style="margin-top: 16px;">Proporcione los datos según el método elegido.</p>
+        <div id="data-entry-container">
+          <div id="validation-messages" class="alert alert-danger" style="display: none;"></div>
+          
+          <div id="form-percentage-container" style="display: none;">
+            <div class="form-group">
+              <label for="percent-income">Ingresos promedio mensuales actuales</label>
+              <input type="number" id="percent-income" min="0" placeholder="Ej. 10000">
+            </div>
+            <div class="form-group">
+              <label for="percent-expense">Egresos promedio mensuales actuales</label>
+              <input type="number" id="percent-expense" min="0" placeholder="Ej. 7000">
+            </div>
+            <div class="form-group">
+              <label for="percent-balance">Saldo inicial en caja</label>
+              <input type="number" id="percent-balance" placeholder="Ej. 3000">
+            </div>
+            <div class="form-group">
+              <label>Porcentaje de crecimiento/caída esperado mensual (%)</label>
+              <div style="display:flex; align-items:center; gap:12px;">
+                <input type="number" 
+                       id="growth-rate" 
+                       min="-50" 
+                       max="100" 
+                       step="0.5"
+                       value="0"
+                       placeholder="Ej: 10"
+                       class="form-input"
+                       style="max-width:150px;">
+                <span id="growth-preview" 
+                      style="font-size:13px; 
+                             color:var(--color-text-muted);">
+                </span>
+              </div>
+              <small style="color:var(--color-text-muted); 
+                            font-size:11px;">
+                Rango: -50% (caída) a +100% (crecimiento)
+              </small>
+              <p id="percent-preview" class="percent-preview" style="display:none; margin-top: 10px;"></p>
+            </div>
+            
+            <div class="step-actions">
+              <button class="btn-secondary" id="back-from-percent">
+                Atrás
+              </button>
+              <button class="btn-primary" id="continue-from-percent">
+                Continuar
+              </button>
+            </div>
+          </div>
+
+          <div id="import-tabs-container" style="display: none;">
+            <div class="import-tabs">
+              <button class="import-tab active" data-tab="manual">✏️ Manual</button>
+              <button class="import-tab" data-tab="excel">📊 Importar Excel</button>
+            </div>
+
+            <div class="import-content" id="tab-manual">
+              <div id="form-table-container">
+                <div class="table-actions">
+                </div>
+                <div class="table-responsive">
+                  <table class="data-table" id="historical-data-table">
+                    <thead>
+                      <tr id="table-header-row">
+                        <th>Categoría</th>
+                        <th>Mes 1</th>
+                        <th>Mes 2</th>
+                        <th>Mes 3</th>
+                        <th class="th-add-month" onclick="addMonth()" title="Añadir mes">+</th>
+                        <th style="width: 40px;"></th>
+                      </tr>
+                    </thead>
+                    <tbody id="table-body">
+                      <!-- Filas dinámicas -->
+                    </tbody>
+                  </table>
+                </div>
+                <p class="table-note">* Ingrese los egresos como números positivos. El sistema los restará automáticamente en el cálculo.</p>
+              </div>
+            </div>
+
+            <div class="import-content hidden" id="tab-excel">
+              <div class="import-zone" id="excel-dropzone">
+                <div class="import-zone-icon">📂</div>
+                <div class="import-zone-text">
+                  Arrastra tu archivo Excel aquí o
+                  <label class="import-browse">
+                    haz clic para seleccionar
+                    <input type="file" id="excel-file-input" accept=".xlsx,.xls" hidden>
+                  </label>
+                </div>
+                <div class="import-zone-hint">
+                  Formatos aceptados: .xlsx, .xls
+                </div>
+              </div>
+              <button class="btn-sm" id="download-template">
+                📥 Descargar plantilla
+              </button>
+              <div id="excel-preview" class="hidden"></div>
+              <div id="excel-actions" class="hidden" style="margin-top:16px;">
+                <button class="btn btn-primary" id="confirm-excel">
+                  Usar estos datos ›
+                </button>
+              </div>
+            </div>
+
+
+          </div>
+        </div>
+      </div>
+      <div class="step-actions">
+        <button class="btn-secondary" id="btn-back-4">Atrás</button>
+        <button class="btn-primary" id="btn-next-4">Continuar</button>
+      </div>
+    </section>
+
+    <section id="step-5" class="step">
+      <div class="dashboard-carousel">
+        <button class="carousel-arrow arrow-left">‹</button>
+        <button class="carousel-arrow arrow-right">›</button>
+        <div class="carousel-dots">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+        <div class="dashboard-controls">
+          <div class="scenario-selector">
+            <button class="scenario-btn active">Optimista</button>
+            <button class="scenario-btn">Neutro</button>
+            <button class="scenario-btn">Pesimista</button>
+          </div>
+          <div class="export-buttons">
+            <button class="btn btn-excel">
+              <div class="ico" style="background:#1D6F42;">X</div>
+              Descargar Excel
+            </button>
+            <button class="btn btn-new">↺ Nueva proyección</button>
+          </div>
+        </div>
+        <div class="carousel-track">
+          <div class="slide" id="slide-1"></div>
+          <div class="slide" id="slide-2"></div>
+          <div class="slide" id="slide-3"></div>
+          <div class="slide" id="slide-4"></div>
+          <div class="slide" id="slide-5"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="js/config.js?v=2.6"></script>
+  <script src="js/engine/linear.js?v=2.6"></script>
+  <script src="js/engine/exponential.js?v=2.6"></script>
+  <script src="js/engine/holtwinters.js?v=2.6"></script>
+  <script src="js/engine/percentage.js?v=2.6"></script>
+  <script src="js/engine/manual.js?v=2.6"></script>
+  <script src="js/engine/scenarios.js?v=2.6"></script>
+  <script src="js/charts/charts.js?v=2.6"></script>
+  <script src="js/charts/dashboard.js?v=2.6"></script>
+  <script src="js/export/excel.js?v=2.6"></script>
+  <script src="js/export/sheets.js?v=2.6"></script>
+  <script src="js/import/excel-import.js?v=2.6"></script>
+
+  <script src="js/app.js?v=2.6"></script>
+
+  <footer class="app-footer">
+    <span class="footer-left">TIC III · 2026</span>
+    <div class="footer-right">
+      <span class="footer-name">Aquize A.</span>
+      <span class="footer-detail">Administración de Empresas</span>
+      <span class="footer-detail">Universidad Mayor de San Andrés</span>
+    </div>
+  </footer>
+</body>
+</html>
